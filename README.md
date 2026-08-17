@@ -1,5 +1,7 @@
 # Nitrozen Changelog Action
 
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Nitrozen%20Changelog-blue?logo=github)](https://github.com/marketplace/actions/nitrozen-changelog)
+
 Publish a [Nitrozen](https://nitrozen.io) changelog entry straight from a GitHub Actions
 workflow — most commonly triggered by a GitHub Release.
 
