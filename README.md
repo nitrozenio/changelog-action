@@ -14,7 +14,7 @@ jobs:
   changelog:
     runs-on: ubuntu-latest
     steps:
-      - uses: nitrozen/changelog-action@v1
+      - uses: nitrozenio/changelog-action@v1
         with:
           api-key: ${{ secrets.NITROZEN_API_KEY }}
           project-id: '123'
@@ -49,7 +49,7 @@ name/tag and body, so the snippet above is a complete integration on its own.
 ### Explicit title/content, imported as a draft
 
 ```yaml
-- uses: nitrozen/changelog-action@v1
+- uses: nitrozenio/changelog-action@v1
   with:
     api-key: ${{ secrets.NITROZEN_API_KEY }}
     project-id: '123'
@@ -64,7 +64,7 @@ name/tag and body, so the snippet above is a complete integration on its own.
 ### Comment the published URL back on the release
 
 ```yaml
-- uses: nitrozen/changelog-action@v1
+- uses: nitrozenio/changelog-action@v1
   id: nitrozen
   with:
     api-key: ${{ secrets.NITROZEN_API_KEY }}

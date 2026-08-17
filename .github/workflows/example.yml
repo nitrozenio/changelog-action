@@ -10,7 +10,7 @@ jobs:
   changelog:
     runs-on: ubuntu-latest
     steps:
-      - uses: nitrozen/changelog-action@v1
+      - uses: nitrozenio/changelog-action@v1
         with:
           api-key: ${{ secrets.NITROZEN_API_KEY }}
           project-id: '123'
