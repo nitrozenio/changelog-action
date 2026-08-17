@@ -1,0 +1,70 @@
+name: 'Nitrozen Changelog'
+description: 'Publish a changelog entry to Nitrozen.io from a GitHub Release, tag, or workflow step.'
+author: 'Nitrozen'
+branding:
+  icon: 'file-text'
+  color: 'purple'
+
+inputs:
+  api-key:
+    description: 'Nitrozen API token (Bearer). Create one from your project dashboard > API Tokens. Pass via a repo/org secret.'
+    required: true
+  project-id:
+    description: 'Numeric Nitrozen project ID to publish the entry to.'
+    required: true
+  title:
+    description: 'Entry title. Defaults to the triggering GitHub Release name/tag when run on a release event.'
+    required: false
+    default: ${{ github.event.release.name || github.event.release.tag_name || '' }}
+  content:
+    description: 'Entry body (Markdown supported). Defaults to the triggering GitHub Release body when run on a release event.'
+    required: false
+    default: ${{ github.event.release.body || '' }}
+  category:
+    description: >
+      Category slug to file the entry under. Every project has the built-in slugs
+      new/improvement/fix/announcement; projects with custom categories enabled may
+      have additional project-specific slugs.
+    required: false
+    default: 'new'
+  is-published:
+    description: 'Whether to publish the entry immediately ("true") or create it as a draft ("false").'
+    required: false
+    default: 'true'
+  published-at:
+    description: 'ISO 8601 timestamp for the entry. Only used when is-published is "true". Defaults to now.'
+    required: false
+    default: ''
+  project-slug:
+    description: 'Project slug, used only to build the changelog-url output. Optional.'
+    required: false
+    default: ''
+  api-base-url:
+    description: 'Nitrozen API base URL. Override for self-hosted or staging instances.'
+    required: false
+    default: 'https://nitrozen.io/api/v1'
+
+outputs:
+  entry-id:
+    description: 'ID of the created entry.'
+    value: ${{ steps.publish.outputs.entry-id }}
+  changelog-url:
+    description: 'Public URL of the entry (only set when project-slug is provided).'
+    value: ${{ steps.publish.outputs.changelog-url }}
+
+runs:
+  using: 'composite'
+  steps:
+    - id: publish
+      shell: bash
+      run: node "${{ github.action_path }}/publish.js"
+      env:
+        INPUT_API_KEY: ${{ inputs.api-key }}
+        INPUT_PROJECT_ID: ${{ inputs.project-id }}
+        INPUT_TITLE: ${{ inputs.title }}
+        INPUT_CONTENT: ${{ inputs.content }}
+        INPUT_CATEGORY: ${{ inputs.category }}
+        INPUT_IS_PUBLISHED: ${{ inputs.is-published }}
+        INPUT_PUBLISHED_AT: ${{ inputs.published-at }}
+        INPUT_PROJECT_SLUG: ${{ inputs.project-slug }}
+        INPUT_API_BASE_URL: ${{ inputs.api-base-url }}

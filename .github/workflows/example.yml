@@ -1,0 +1,16 @@
+# Example consumer workflow — not run by this repo's own CI. Copy this into a
+# repository that publishes releases you want mirrored to a Nitrozen changelog.
+name: Publish changelog
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: nitrozen/changelog-action@v1
+        with:
+          api-key: ${{ secrets.NITROZEN_API_KEY }}
+          project-id: '123'
