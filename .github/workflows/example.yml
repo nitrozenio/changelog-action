@@ -10,6 +10,8 @@ jobs:
   changelog:
     runs-on: ubuntu-latest
     steps:
+      # For workflows handling secrets, prefer pinning to a commit SHA over a
+      # mutable tag — see "Pinning for security" in this repo's README.
       - uses: nitrozenio/changelog-action@v1
         with:
           api-key: ${{ secrets.NITROZEN_API_KEY }}

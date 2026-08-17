@@ -74,6 +74,22 @@ name/tag and body, so the snippet above is a complete integration on its own.
 - run: echo "Published to ${{ steps.nitrozen.outputs.changelog-url }}"
 ```
 
+## Pinning for security
+
+Examples in this README use `@v1` for readability. `v1` is a mutable tag — anyone with
+write access to this repo can move it. For workflows that handle secrets (this one takes
+`NITROZEN_API_KEY`), consider pinning to the full-length commit SHA of a specific release
+instead, with the version as a trailing comment so it stays human-readable:
+
+```yaml
+- uses: nitrozenio/changelog-action@<40-char-commit-sha> # v1
+```
+
+This is [GitHub's own recommendation](https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions)
+for any third-party action. Find the SHA for a given release on the
+[Releases page](https://github.com/nitrozenio/changelog-action/releases) or via
+`git ls-remote --tags https://github.com/nitrozenio/changelog-action`.
+
 ## How it works
 
 This is a composite action — it runs `node publish.js` using the Node runtime every
